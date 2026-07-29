@@ -1,28 +1,320 @@
-import * as THREE from 'three';
+const projects = [
+    // {
+    //     title: "Visual Novel Game Engine",
+    //     description: "A personal project of a game engine for 2D visual novel games. WIP",
+    //     diskImage: "Assets/disk.svg",
+    //     caseImage: "Assets/DiskCase_DialogueEditor.svg",
+    //     buttonImage: "Assets/DiskCase_Gallery_New.svg",
+    //     buttons: [
+    //         { text: "Read More", link: "#" },
+    //         { text: "GitHub", link: "#" }
+    //     ]        
+    // },
+    {
+        title: "Render Automation",
+        role: "Junior Software Developer",
+        company: "RealTime UK (April 2025 - June 2026)",
+        description: "Research and Development (R&D) projects. Developed cross-application tools and automation systems in Python, C++, and PowerShell to link Unreal Engine, Deadline, Nuke, and Photoshop, enabling a fully automated automotive rendering pipeline.",
+        skills: ["Python", "C++", "Unreal Engine Blueprints", "TeamCity"],
+        diskImage: "Assets/Disk_RealTime.svg",
+        caseImage: "Assets/DiskCase_RealTime.svg",
+        buttonImage: "Assets/DiskCase_Gallery.svg",
+        buttons: [
+            { text: "RealTime Website", link: "https://realtimeuk.com/"}
+        ]
+    },
+    {
+        title: "Dialogue Editor",
+        role: "Research",
+        company: "University Thesis (2024)",
+        description: "A University research project focused on creating a node based dialogue editor plugin for Unity. This project explores various design theories to create a user-friendly dialogue creation interface.",
+        skills: ["C#", "UI/UX"],
+        diskImage: "Assets/Disk_DialogueEditor.svg",
+        caseImage: "Assets/DiskCase_DialogueEditor.svg",
+        buttonImage: "Assets/DiskCase_Gallery.svg",
+        buttons: [
+            { text: "Read More", link: "Projects/dialogue-editor.html" },
+            { text: "GitHub", link: "https://github.com/KainzerKrista/IndividualResearchProject" }
+        ]
+    },
+    {
+        title: "Fable",
+        role: "Associate Technical Designer",
+        company: "Playground Games (July 2022 - 2023)",
+        description: "Prototyped gameplay (combat) and quest systems using C++ and visual scripting. Created IMGUI debug menus for quicker designer debugging.",
+        skills: ["C++", "Visual Scripting", "IMGUI"],
+        diskImage: "Assets/Disk_Fable.svg",
+        caseImage: "Assets/DiskCase_Fable.svg",
+        buttonImage: "Assets/DiskCase_Gallery.svg",
+        buttons: [
+            { text: "Trailer", link: "https://www.youtube.com/watch?v=x_03JQUc9Ao" }
+        ]
+    },
+    {
+        title: "Fromage Fortress",
+        role: "UI Designer/Programmer",
+        company: "University Group Project  (2024)",
+        description: "As showcased in Insomnia 2024! \n A tower defence game where you play as a cat contracted to defend people's home from pesky mice.",
+        skills: ["C#"],
+        diskImage: "Assets/Disk_FromageFortress.svg",
+        caseImage: "Assets/DiskCase_FromageFortress.svg",
+        buttonImage: "Assets/DiskCase_Gallery.svg",
+        buttons: [
+            { text: "Read More", link: "Projects/fromage-fortress.html" },
+            { text: "Itch.io", link: "https://coldsoupstudios.itch.io/fromage-fortress-v4-2" }
+        ]
+    }
+];
 
-//Scene and camera set up
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+const galleryItems = [
+    // {
+    //     image: "Assets/Card_Fable.svg",
+    //     title: "Visual Novel Game Engine",
+    //     description: ""
+    // },
+    {
+        image: "Assets/Card_DialogueEditor.svg",
+        title: "Dialogue Editor",
+        description: "University Research Project"
+    },
+    {
+        image: "Assets/Card_FromageFortress.svg",
+        title: "Fromage Fortress",
+        description: "UI Designer/Programmer | University Group Project"
+    }
 
-const renderer = new THREE.WebGLRenderer();
-renderer.setSize(window.innerWidth, window.innerHeight);
-document.body.appendChild(renderer.domElement);
+]
 
-//Cube Attributes
-const geometry = new THREE.BoxGeometry(1, 1, 1);
-const material = new THREE.MeshBasicMaterial({color: 0x00ff00});
-const cube = new THREE.Mesh(geometry, material);
-scene.add(cube);
+let currentProjectIndex = 0;
+let isChangingProject = false;
+let autoCycleTimer = null;
 
-camera.position.z = 5;
+/* DISK ELEMENTS */
+const projectSlide = document.getElementById("disk-slide");
+const projectTitle = document.getElementById("projectTitle");
+const projectRoleCompany = document.getElementById("projectRoleCompany");
+const projectSkillRow = document.getElementById("projectSkillRow");
+const projectDescription = document.getElementById("projectDescription");
+const projectDisk = document.getElementById("disk");
+const projectCase = document.getElementById("disk-case-img");
+const projectButtonRow = document.getElementById("projectButtonRow");
+const projectWheel = document.getElementById("projectWheel");
+const projectGallery = document.getElementById("projectGallery");
 
-//Animate the cube
-function animate()
-{
-	renderer.render(scene, camera);
+/* BANNER ARROW ELEMENTS */
+const prevProjectBtn = document.getElementById("previousProject");
+const nextProjectBtn = document.getElementById("nextProject");
+
+function updateProject(project) {
+    projectTitle.textContent = project.title;
+    projectRoleCompany.textContent = `${project.role} | ${project.company}`;
+    projectDescription.textContent = project.description;
+
+    projectDisk.src = project.diskImage;
+    projectCase.src = project.caseImage;
+
+    projectButtonRow.innerHTML = "";
+
+    project.buttons.forEach(button => {
+        const link = document.createElement("a");
+        link.textContent = button.text;
+        link.href = button.link;
+
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        projectButtonRow.appendChild(link);
+    });
+
+    projectSkillRow.innerHTML = "";
+
+    project.skills.forEach(skill => {
+        const skillTag = document.createElement("span");
+        skillTag.className = "project-skill-tag";
+        skillTag.textContent = skill;
+        projectSkillRow.appendChild(skillTag);
+    });
 }
 
-renderer.setAnimationLoop(animate);
+function showProject(direction = 1) {
+    const project = projects[currentProjectIndex];
+    updateProject(project);
+    updateProjectWheelActiveState();
 
-cube.rotation.x += 0.01;
-cube.rotation.y += 0.01;
+    projectSlide.classList.remove(
+        "active",
+        "exit-left",
+        "exit-right",
+        "from-left",
+        "from-right"
+    );
+
+    if (direction === 1) {
+        projectSlide.classList.add("from-left");
+    } else {
+        projectSlide.classList.add("from-right");
+    }
+
+    setTimeout(() => {
+        projectSlide.classList.remove("from-left", "from-right");
+        projectSlide.classList.add("active");
+    }, 50);
+}
+
+function changeProject(direction) {
+    if (isChangingProject) {
+        return;
+    }
+
+    isChangingProject = true;
+
+    projectSlide.classList.remove("active", "from-left", "from-right");
+
+    if (direction === 1) {
+        projectSlide.classList.add("exit-right");
+    } else {
+        projectSlide.classList.add("exit-left");
+    }
+
+    setTimeout(() => {
+        currentProjectIndex += direction;
+
+        if (currentProjectIndex >= projects.length) {
+            currentProjectIndex = 0;
+        }
+
+        if (currentProjectIndex < 0) {
+            currentProjectIndex = projects.length - 1;
+        }
+
+        showProject(direction);
+        isChangingProject = false;
+    }, 1000);
+}
+
+function changeProjectToIndex(newIndex, direction) {
+    if (isChangingProject) {
+        return;
+    }
+
+    isChangingProject = true;
+
+    projectSlide.classList.remove("active", "from-left", "from-right");
+
+    if (direction === 1) {
+        projectSlide.classList.add("exit-right");
+    } else {
+        projectSlide.classList.add("exit-left");
+    }
+
+    setTimeout(() => {
+        currentProjectIndex = newIndex;
+
+        showProject(direction);
+        isChangingProject = false;
+    }, 1000);
+}
+
+function stopAutoCycle() {
+    clearInterval(autoCycleTimer);
+    autoCycleTimer = null;
+}
+
+function restartAutoCycle() {
+    clearInterval(autoCycleTimer);
+
+    autoCycleTimer = setInterval(() => {
+        changeProject(1);
+    }, 7000);
+}
+
+nextProjectBtn.addEventListener("click", () => {
+    changeProject(1);
+    restartAutoCycle();
+});
+
+prevProjectBtn.addEventListener("click", () => {
+    changeProject(-1);
+    restartAutoCycle();
+});
+
+function createProjectWheel() {
+    projectWheel.innerHTML = "";
+
+    projects.forEach((project, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "project-tab";
+        button.setAttribute("aria-label", project.title);
+
+        const image = document.createElement("img");
+        image.src = project.buttonImage;
+        image.alt = project.title;
+
+        const label = document.createElement("span");
+        label.textContent = project.title;
+
+        button.appendChild(image);
+        button.appendChild(label);
+
+        button.addEventListener("click", () => {
+            if (index === currentProjectIndex || isChangingProject) {
+                stopAutoCycle();
+                return;
+            }
+
+            const direction = index > currentProjectIndex ? 1 : -1;
+
+            changeProjectToIndex(index, direction);
+            stopAutoCycle();
+        });
+
+        projectWheel.appendChild(button);
+    });
+}
+
+function updateProjectWheelActiveState() {
+    const projectTabs = projectWheel.querySelectorAll(".project-tab");
+
+    projectTabs.forEach((tab, index) => {
+        const isActive = index === currentProjectIndex;
+
+        tab.classList.toggle("active", isActive);
+
+        if (isActive) {
+            tab.setAttribute("aria-current", "true");
+        } else {
+            tab.removeAttribute("aria-current");
+        }
+    });
+}
+
+function createPortfolioGallery() {
+    projectGallery.innerHTML = "";
+
+    galleryItems.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "gallery-card";
+
+        const image = document.createElement("img");
+        image.src = item.image;
+        image.alt = item.title;
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const description = document.createElement("p");
+        description.textContent = item.description;
+
+        card.appendChild(image);
+        card.appendChild(title);
+        card.appendChild(description);
+
+        projectGallery.appendChild(card);
+    });
+}
+
+createProjectWheel();
+createPortfolioGallery();
+showProject(1);
+restartAutoCycle();
