@@ -1,2 +1,2 @@
 # KainzerKrista.github.io
-Creating a playable portfolio website.
+My new personal website portfolio!
