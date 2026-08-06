@@ -1,3 +1,5 @@
+// This page contains project data for the MAIN home page only
+
 const projects = [
     // {
     //     title: "Visual Novel Game Engine",
@@ -16,10 +18,11 @@ const projects = [
         company: "RealTime UK (April 2025 - June 2026)",
         description: "Research and Development (R&D) projects. Developed cross-application tools and automation systems in Python, C++, and PowerShell to link Unreal Engine, Deadline, Nuke, and Photoshop, enabling a fully automated automotive rendering pipeline.",
         skills: ["Python", "C++", "Unreal Engine Blueprints", "TeamCity"],
-        diskImage: "Assets/Disk_RealTime.svg",
-        caseImage: "Assets/DiskCase_RealTime.svg",
-        buttonImage: "Assets/DiskCase_Gallery.svg",
+        diskImage: "Assets/Projects/RealTime/Disk_RealTime.svg",
+        caseImage: "Assets/Projects/RealTime/DiskCase_RealTime.svg",
+        buttonImage: "Assets/MainPage/DiskCase_Gallery.svg",
         buttons: [
+            { text: "Read More", link: "project.html?id=render-automation" },
             { text: "RealTime Website", link: "https://realtimeuk.com/"}
         ]
     },
@@ -29,11 +32,11 @@ const projects = [
         company: "University Thesis (2024)",
         description: "A University research project focused on creating a node based dialogue editor plugin for Unity. This project explores various design theories to create a user-friendly dialogue creation interface.",
         skills: ["C#", "UI/UX"],
-        diskImage: "Assets/Disk_DialogueEditor.svg",
-        caseImage: "Assets/DiskCase_DialogueEditor.svg",
-        buttonImage: "Assets/DiskCase_Gallery.svg",
+        diskImage: "Assets/Projects/DialogueEditor/Disk_DialogueEditor.svg",
+        caseImage: "Assets/Projects/DialogueEditor/DiskCase_DialogueEditor.svg",
+        buttonImage: "Assets/MainPage/DiskCase_Gallery.svg",
         buttons: [
-            { text: "Read More", link: "Projects/dialogue-editor.html" },
+            { text: "Read More", link: "project.html?id=dialogue-editor" },
             { text: "GitHub", link: "https://github.com/KainzerKrista/IndividualResearchProject" }
         ]
     },
@@ -43,46 +46,55 @@ const projects = [
         company: "Playground Games (July 2022 - 2023)",
         description: "Prototyped gameplay (combat) and quest systems using C++ and visual scripting. Created IMGUI debug menus for quicker designer debugging.",
         skills: ["C++", "Visual Scripting", "IMGUI"],
-        diskImage: "Assets/Disk_Fable.svg",
-        caseImage: "Assets/DiskCase_Fable.svg",
-        buttonImage: "Assets/DiskCase_Gallery.svg",
+        diskImage: "Assets/Projects/Fable/Disk_Fable.svg",
+        caseImage: "Assets/Projects/Fable/DiskCase_Fable.svg",
+        buttonImage: "Assets/MainPage/DiskCase_Gallery.svg",
         buttons: [
+            { text: "Read More", link: "project.html?id=fable" },
             { text: "Trailer", link: "https://www.youtube.com/watch?v=x_03JQUc9Ao" }
         ]
-    },
-    {
-        title: "Fromage Fortress",
-        role: "UI Designer/Programmer",
-        company: "University Group Project  (2024)",
-        description: "As showcased in Insomnia 2024! \n A tower defence game where you play as a cat contracted to defend people's home from pesky mice.",
-        skills: ["C#"],
-        diskImage: "Assets/Disk_FromageFortress.svg",
-        caseImage: "Assets/DiskCase_FromageFortress.svg",
-        buttonImage: "Assets/DiskCase_Gallery.svg",
-        buttons: [
-            { text: "Read More", link: "Projects/fromage-fortress.html" },
-            { text: "Itch.io", link: "https://coldsoupstudios.itch.io/fromage-fortress-v4-2" }
-        ]
     }
+    // {
+    //     title: "Fromage Fortress",
+    //     role: "UI Designer/Programmer",
+    //     company: "University Group Project  (2024)",
+    //     description: "As showcased in Insomnia 2024! \n A tower defence game where you play as a cat contracted to defend people's home from pesky mice.",
+    //     skills: ["C#"],
+    //     diskImage: "Assets/Projects/FromageFortress/Disk_FromageFortress.svg",
+    //     caseImage: "Assets/Projects/FromageFortress/DiskCase_FromageFortress.svg",
+    //     buttonImage: "Assets/MainPage/DiskCase_Gallery.svg",
+    //     buttons: [
+    //         { text: "Read More", link: "Projects/fromage-fortress.html" },
+    //         { text: "Itch.io", link: "https://coldsoupstudios.itch.io/fromage-fortress-v4-2" }
+    //     ]
+    // }
 ];
 
 const galleryItems = [
-    // {
-    //     image: "Assets/Card_Fable.svg",
-    //     title: "Visual Novel Game Engine",
-    //     description: ""
-    // },
     {
-        image: "Assets/Card_DialogueEditor.svg",
-        title: "Dialogue Editor",
-        description: "University Research Project"
+        image: "Assets/Projects/RealTime/Card_RealTime.svg",
+        title: "Research and Development",
+        description: "Junior Software Developer | RealTime",
+        link: "project.html?id=render-automation"
     },
     {
-        image: "Assets/Card_FromageFortress.svg",
+        image: "Assets/Projects/DialogueEditor/Card_DialogueEditor.svg",
+        title: "Dialogue Editor",
+        description: "University Research Project",
+        link: "project.html?id=dialogue-editor"
+    },
+    {
+        image: "Assets/Projects/Fable/Card_Fable.svg",
+        title: "Fable",
+        description: "Associate Technical Designer | Playground Games",
+        link: "project.html?id=fable"
+    },
+    {
+        image: "Assets/Projects/FromageFortress/Card_FromageFortress.svg",
         title: "Fromage Fortress",
-        description: "UI Designer/Programmer | University Group Project"
+        description: "UI Designer/Programmer | University Group Project",
+        link: "project.html?id=fromage-fortress"
     }
-
 ]
 
 let currentProjectIndex = 0;
@@ -120,8 +132,12 @@ function updateProject(project) {
         link.textContent = button.text;
         link.href = button.link;
 
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
+        const isExternalLink = button.link.startsWith("http");
+
+        if (isExternalLink) {
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+        }
 
         projectButtonRow.appendChild(link);
     });
@@ -293,8 +309,9 @@ function createPortfolioGallery() {
     projectGallery.innerHTML = "";
 
     galleryItems.forEach(item => {
-        const card = document.createElement("article");
+        const card = document.createElement("a");
         card.className = "gallery-card";
+        card.href = item.link;
 
         const image = document.createElement("img");
         image.src = item.image;

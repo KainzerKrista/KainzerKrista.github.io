@@ -1,0 +1,95 @@
+<!--This page handles the project pages-->
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title id="pageTitle">Project Page</title>
+        <link rel="stylesheet" href="design.css">
+    </head>
+
+    <body>
+        <nav class="navbar">
+            <div class="nav-left">
+                <img class="icon" src="Assets/MainPage/Logo.svg" alt="Krista Kainzer logo">
+                <div class="intro">Krista Kainzer | Software Engineer - Tools & Video Games</div>
+            </div>
+
+            <div class="header-container">
+                <a class="header-btn" href="index.html">Home</a>
+                <a class="header-btn" href="index.html#projectGallery">Projects</a>
+                <a class="header-btn" href="https://docs.google.com/document/d/1J-DpqTwFBKl6_XtH-8z7TJOcHLvwXbSe__9nbnZeWgg/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Resume</a>
+            </div>
+        </nav>
+
+        <main class="project-page">
+            <section class="project-title-section" id="projectTitleSection">
+                <div class="project-title-content">
+                    <h1 id="projectPageTitle">Project Title</h1>
+
+                    <p class="project-title-role-line">
+                        <span id="projectRole"></span> | <span id="projectCompany"></span>
+                    </p>
+
+                    <div class="project-title-facts">
+                        <p id="releaseDateLine">
+                            Release Date: <span id="projectReleaseDate"></span>
+                        </p>
+
+                        <p id="timeSpentLine">
+                            Time Spent: <span id="projectTimeSpent"></span>
+                        </p>
+                    </div>
+
+                    <div class="project-title-tags" id="projectSkillToolTags"></div>
+
+                    <div class="project-top-links" id="projectTopLinks"></div>
+                </div>
+            </section>
+            <section class="project-page-paper">
+                <section class="project-section" id="summarySection">
+                    <h2>Summary of Contributions</h2>
+
+                    <div class="section-content-grid">
+                        <div class="left-section section-text">
+                            <p id="projectSummary"></p>
+                        </div>
+
+                        <div class="right-section section-image-grid" id="summaryImages"></div>
+                    </div>
+                </section>
+
+                <section class="project-section" id="keyFeaturesSection">
+                    <h2>Key Features</h2>
+                    <div id="projectKeyFeatures"></div>
+                </section>
+
+                <section class="project-section" id="resultSection">
+                    <h2>Results</h2>
+
+                    <div class="section-content-grid">
+                        <div class="left-section section-text">
+                            <p id="projectResult"></p>
+                        </div>
+
+                        <div class="right-section section-image-grid" id="resultImages"></div>
+                    </div>
+                </section>
+                <section class="project-bottom-links" id="projectBottomLinks"></section>
+
+                <section class="other-projects-section">
+                    <p>Check out other projects:</p>
+                    <div class="other-projects-list" id="otherProjects"></div>
+                </section>
+
+            </section>
+        </main>
+        <footer>
+			<div class="footer-container">
+				<a>@ kristakriskainzer@gmail.com</a>
+			</div>
+		</footer>
+        <script src="project-data.js"></script>
+        <script src="project-page.js"></script>
+    </body>
+</html>

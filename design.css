@@ -88,7 +88,7 @@ body {
 position: relative;
 
     background-color: black;
-    background-image: url("Assets/Website_Background.svg");
+    background-image: url("Assets/MainPage/Website_Background.svg");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -391,7 +391,7 @@ position: absolute;
 
 /* MAIN PAGE PROJECT GALLERY */
 .project-gallery {
-    background-image: url("Assets/Binder_Background.svg");
+    background-image: url("Assets/MainPage/Binder_Background.svg");
     background-repeat: no-repeat;
     background-position: top center;
     background-size: 100% auto;
@@ -436,6 +436,8 @@ position: absolute;
 
     color: white;
     text-align: center;
+    text-decoration: none;
+    display: block;
 
     transition:
         transform 0.3s ease,
@@ -516,6 +518,290 @@ position: absolute;
     background-color: #2f3559;
     color: #dcd5e5;
 }
+
+/*This section is for project pages*/
+.project-page {
+    background-color: white;
+    color: black;
+    min-height: 100vh;
+    padding: 0 0 0px;
+}
+
+.project-title-section {
+    width: 100%;
+    min-height: 520px;
+
+    background-image:"Assets/Website_Background.svg";
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    color: #bfc0d1;
+
+    padding: 90px 24px;
+}
+
+.project-title-content {
+    width: min(90vw, 1100px);
+    margin: 0 auto;
+    text-align: center;
+}
+
+.project-title-section h2 {
+    font-size: clamp(54px, 8vw, 120px);
+    margin: 0 0 28px;
+}
+
+.project-title-role-line {
+    font-size: clamp(20px, 3vw, 24px);
+    margin: 0;
+}
+
+.project-title-facts {
+    margin-top: 10px;
+}
+
+.project-title-facts p {
+    font-size: clamp(22px, 2.8vw, 24px);
+    margin: 4px 0;
+}
+
+.project-title-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+
+    margin-top: 20px;
+}
+
+.project-title-tag {
+    background-color: #bfc0d1;
+    color: #231C40;
+
+    padding: 6px 10px;
+    border-radius: 999px;
+
+    font-size: 16px;
+}
+
+.project-top-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 180px;
+
+    margin-top: 48px;
+}
+
+.project-top-links a {
+    background-color: #BFC0D1;
+    color: #63549F;
+
+    border-radius: 6px;
+
+    min-width: 260px;
+
+    text-decoration: none;
+    padding: 18px 28px;
+
+    font-size: clamp(16px, 1.5vw, 18px);
+    font-weight: bold;
+}
+
+.project-top-links hover {
+    background-color: #2f3559;
+}
+
+.project-section {
+    margin-bottom: 70px;
+}
+
+.project-section h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    margin: 0 0 24px;
+}
+
+.project-section p,
+.project-section li {
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+#projectSummary {
+    white-space: pre-line;
+}
+
+.section-content-grid {
+    display: block;
+}
+
+.section-content-grid.has-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.left-section,
+.right-section {
+    min-width: 0;
+}
+
+.section-text p {
+    white-space: pre-line;
+    margin: 0;
+}
+
+
+.section-image-grid {
+    display: grid;
+    gap: 18px;
+    align-items: start;
+}
+
+.section-image-grid[data-count="1"] {
+    grid-template-columns: 1fr;
+}
+
+.section-image-grid[data-count="2"] {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.section-image-grid[data-count="3"],
+.section-image-grid[data-count="4"] {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.section-image-grid img {
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+    object-position: center;
+
+    display: block;
+    background: none;
+}
+
+.flowchart-image {
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+    object-position: center;
+
+    display: block;
+    background: none;
+    margin-top: 18px;
+}
+
+.key-feature-block {
+    margin-bottom: 70px;
+}
+
+.key-feature-block h3 {
+    font-size: 28px;
+    margin: 0 0 12px;
+}
+
+.key-feature-block p {
+    white-space: pre-line;
+    margin: 0 0 18px;
+}
+
+.technical-breakdown-section {
+    margin-top: 20px;
+}
+
+.technical-breakdown-section h5 {
+    font-size: 18px;
+    margin: 0 0 8px;
+    color: #2f3559;
+}
+
+.technical-breakdown-section p {
+    margin: 0 0 16px;
+    white-space: pre-line;
+}
+
+.feature-subsection {
+    margin-top: 24px;
+}
+
+.feature-subsection h4 {
+    font-size: 22px;
+    margin: 0 0 8px;
+}
+
+.feature-subsection p {
+    white-space: pre-line;
+    margin: 0;
+}
+
+.key-feature-block img {
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+    object-position: center;
+
+    display: block;
+    background: none;
+}
+
+.other-projects-section {
+    margin-top: 80px;
+}
+
+.other-projects-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    margin-top: 24px;
+}
+
+.other-projects-list a {
+    color: black;
+    text-decoration: none;
+}
+
+.other-projects-list a:hover {
+    text-decoration: underline;
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+.project-page {
+    background-image: url("Assets/MainPage/Website_Background.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    padding: 0 0 80px;
+}
+
+.project-page-paper {
+    width: min(90vw, 1200px);
+    margin: 0px auto 0;
+
+    background-image: url("Assets/MainPage/PaperBackground.svg");
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: 100%, 100%;
+    padding: 70px 50px 90px;
+
+    position: relative;
+}
+
 /* This section is for mobile devices*/
 @media (max-width: 800px) {
     .disk-container {
@@ -550,10 +836,45 @@ position: absolute;
         left: 8%;
         width: 80%;
     }
+    
+    .project-title-section h1 {
+        font-size: clamp(44px, 13vw, 72px);
+    }
 
-    .project-btn-row {
-        gap: 10px;
-        margin-top: 24px;
+    .project-title-role-line,
+    .project-title-facts p {
+        font-size: clamp(20px, 6vw, 32px);
+    }
+
+    .project-title-tags {
+        gap: 12px;
+        margin-top: 36px;
+    }
+
+    .project-title-tag {
+        padding: 10px 18px;
+        font-size: 18px;
+        border-width: 4px;
+    }
+
+    .project-top-links {
+        gap: 18px;
+    }
+
+    .project-top-links a {
+        min-width: 220px;
+    }
+
+    .project-page-paper {
+        width: min(94vw, 980px);
+        margin-top: 50px;
+        padding: 50px 24px 70px;
+    }
+
+    .section-image-grid[data-count="2"],
+    .section-image-grid[data-count="3"],
+    .section-image-grid[data-count="4"] {
+        grid-template-columns: 1fr;
     }
 }
 
