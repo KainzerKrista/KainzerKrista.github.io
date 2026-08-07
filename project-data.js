@@ -1,6 +1,53 @@
 // This script contains all the project page data 
 
 const projectPages = {
+    "website": {
+        title: "Portfolio Website",
+        company: "Personal Project",
+        role: "",
+        skillsAndTools: ["JavaScript", "HTML", "CSS", "Data-Driven UI"],
+
+        bannerImage: "Assets/Projects/",
+
+        summary: {
+            text: "",
+            images: [
+                {
+                    src: "Assets/Projects/",
+                    alt: ""
+                },
+                {
+                    src: "Assets/Projects/",
+                    alt: ""
+                }
+            ]
+        },
+
+        keyFeatures: [
+            {
+                title: "Data Driven Project Pages",
+                text: "Created a reusable project page system that loads project information from JavaScript data instead of requiring a separate hardcoded HTML file for every project.",
+                problem: "As my portfolio grew, manually building a unique page for every project would have made the website harder to maintain. Any layout change would need to be repeated across multiple pages, increasing the chance of inconsistencies.",
+                technicalBreakdown: [
+                    {
+                        heading: "Project Data Structure",
+                        text: `Each project is stored as an object inside project-data.js. The object contains values such as the project title, role, company, release date, skills, summary, key features, technical breakdowns, images, and links. This keeps the content separate from the layout, making it easier to update project information without editing the HTML structure directly.`,
+                    },
+                    {
+                        heading: "Project Page Template",
+                        text: "The JavaScript checks whether optional content exists before displaying it. For example, if a project does not have a release date, images, top links, or technical breakdown sections, those parts of the page can be hidden automatically. This makes the project page flexible because not every project needs to follow the exact same content format.",
+                    }
+                ],
+            },
+            {
+                title: "Responsive Layout and Styling",
+                text: "Created a dynamic and responsive layout for ",
+                problem: " ",
+                technicalBreakdown: "",
+                images: [{src: "Assets/Projects/", alt: "Image"}]
+            }
+        ],
+    },
     "render-automation": {
         title: "Render Automation",
         company: "RealTime",
