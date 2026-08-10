@@ -211,7 +211,7 @@ position: absolute;
     width: var(--disk-size);
     height: var(--disk-size);
     left: calc(50% + (var(--case-width) * 0.25));
-    top: 50%;
+    top: 55%;
 
     transform: translate(-50%, -50%);
 }
@@ -803,91 +803,499 @@ position: absolute;
 }
 
 /* This section is for mobile devices*/
-@media (max-width: 800px) {
-    .disk-container {
-        --case-width: 90vw;
-        --case-height: 90vw;
-        --disk-size: 60vw;
-        
-        height: var(--case-height);
-        justify-content: center;
+@media (max-width: 600px) {
+    .banner {
+        min-height: auto;
+        gap: 24px;
+        padding-bottom: 20px;
     }
 
-    .disk-position {
-        z-index: 1;
-
-        width: var(--disk-size);
-        height: var(--disk-size);
-
-        left: calc(50% + (var(--case-width) * 0.26));
-        top: 50%;
-
-        transform: translate(-50%, -50%);
+    .disk-container {
+        --case-width: min(94vw, 430px);
+        --case-height: 620px;
+        --disk-size: min(72vw, 320px);
+        width: 100%;
+        height: var(--case-height);
+        overflow: hidden;
+        margin-top: 10px;
     }
 
     .disk-slide {
         width: var(--case-width);
         height: var(--case-height);
-        margin-top: 0px;
+        transform: translateX(-18vw);
+    }
+
+    .disk-slide.active {
+        transform: translateX(0);
+    }
+
+    .disk-slide.exit {
+        transform: translateX(18vw);
+    }
+
+    .disk-case {
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .disk-case-img {
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+    }
+
+    .disk-position {
+        width: var(--disk-size);
+        height: var(--disk-size);
+        left: 40%;
+        top: 10%;
+        opacity: 0.45;
+    }
+
+    .disk {
+        margin: 0;
     }
 
     .disk-content {
-        top: 12%;
-        left: 8%;
+        top: 16%;
+        left: 10%;
         width: 80%;
     }
-    
-    .project-title-section h1 {
-        font-size: clamp(44px, 13vw, 72px);
+
+    .disk-title-container {
+        min-height: 0;
     }
 
-    .project-title-role-line,
-    .project-title-facts p {
-        font-size: clamp(20px, 6vw, 32px);
+    .disk-title-container h2 {
+        margin-top: 0;
+        font-size: clamp(24px, 7vw, 32px);
     }
 
-    .project-title-tags {
-        gap: 12px;
-        margin-top: 36px;
+    .disk-description-container {
+        height: auto;
+        min-height: 130px;
     }
 
-    .project-title-tag {
-        padding: 10px 18px;
-        font-size: 18px;
-        border-width: 4px;
+    .disk-description-container p {
+        font-size: 14px;
+        line-height: 1.45;
     }
 
-    .project-top-links {
+    .disk-skills-container {
+        gap: 6px;
+        margin-top: 12px;
+    }
+
+    .project-skill-tag {
+        font-size: 11px;
+        padding: 5px 8px;
+    }
+
+    .project-btn-row {
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .project-btn-row a {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .project-gallery {
+        background-repeat: no-repeat;
+        background-position: top center;
+        background-size: 100% 1300px;
+
+        min-height: 1400px;
+        padding-top: 120px;
+        padding-bottom: 80px;
+    }
+
+    .banner-arrow {
+        width: 40px;
+        height: 40px;
+    }
+
+    .banner-arrow-left {
+        left: 6px;
+    }
+
+    .banner-arrow-right {
+        right: 6px;
+    }
+
+    .project-wheel {
+        width: 100%;
         gap: 18px;
+        padding: 0 18px;
     }
 
-    .project-top-links a {
-        min-width: 220px;
+    .project-tab img {
+        width: 58px;
+        height: 58px;
+    }
+
+    .project-tab span {
+        max-width: 80px;
+        font-size: 11px;
+        line-height: 1.2;
+    }
+
+    .project-gallery {
+        padding: 90px 16px 60px;
+    }
+
+    .gallery-card {
+        flex: 0 1 100%;
+        max-width: 360px;
+    }
+
+    .gallery-card h3 {
+        font-size: 20px;
+    }
+
+    .gallery-card p {
+        font-size: 13px;
     }
 
     .project-page-paper {
-        width: min(94vw, 980px);
-        margin-top: 50px;
-        padding: 50px 24px 70px;
-    }
-
-    .section-image-grid[data-count="2"],
-    .section-image-grid[data-count="3"],
-    .section-image-grid[data-count="4"] {
-        grid-template-columns: 1fr;
+        width: 100%;
+        padding: 40px 18px 58px;
     }
 }
 
-@media (max-width: 900px) {
-    .gallery-card {
-        flex: 0 1 calc((100% - 28px) / 2);
-        max-width: calc((100% - 28px) / 2);
+@media (max-width: 700px) {
+    .banner {
+        overflow-x: hidden;
+        background-attachment: scroll;
+    }
+
+    .disk-container {
+        --case-width: min(94vw, 560px);
+        --case-height: calc(var(--case-width) * 0.72);
+        --disk-size: calc(var(--case-width) * 0.58);
+
+        width: 100vw;
+        height: calc(var(--case-height) + 190px);
+
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+
+        overflow: visible;
+        margin-top: 44px;
+    }
+
+    .disk-slide {
+        width: var(--case-width);
+        height: calc(var(--case-height) + 180px);
+
+        margin: 0 auto;
+        position: relative;
+    }
+
+    .disk-slide.active {
+        transform: translateX(0);
+    }
+
+    .disk-slide.exit {
+        transform: translateX(18vw);
+    }
+
+    .disk-position {
+        z-index: 0;
+
+        width: var(--disk-size);
+        height: var(--disk-size);
+
+        left: 76%;
+        top: 0%;
+
+        transform: translate(-50%, 0);
+        opacity: 0.38;
+        pointer-events: none;
+    }
+
+    .disk {
+        margin: 0;
+    }
+
+    .disk-case {
+        position: absolute;
+        z-index: 2;
+
+        top: 0;
+        left: 50%;
+
+        width: var(--case-width);
+        height: var(--case-height);
+
+        transform: translateX(-50%);
+        margin: 0;
+    }
+
+    .disk-case-img {
+        width: 100%;
+        height: 100%;
+
+        object-fit: contain;
+        display: block;
+    }
+
+    .disk-content {
+        position: static;
+        color: white;
+    }
+
+        .disk-title-container {
+        position: absolute;
+        top: 11%;
+        left: 12%;
+        width: 76%;
+        min-height: 0;
+    }
+
+    .disk-title-container h2 {
+        margin: 0 0 6px;
+        font-size: clamp(20px, 6vw, 30px);
+        line-height: 1.05;
+    }
+
+    .project-role-company {
+        position: static !important;
+        display: block;
+        width: 100%;
+        margin: 0;
+        font-size: clamp(10px, 2.8vw, 13px);
+        line-height: 1.2;
+    }
+
+    .disk-description-container {
+        position: absolute;
+        top: 36%;
+        left: 12%;
+        width: 76%;
+        max-height: 40%;
+        overflow: hidden;
+    }
+
+    .disk-description-container p {
+        font-size: clamp(12px, 3.1vw, 15px);
+        line-height: 1.3;
+    }
+
+    .disk-title-container {
+        position: absolute;
+
+        top: 11%;
+        left: 11%;
+
+        width: 78%;
+        min-height: 0;
+    }
+
+    .disk-title-container h2 {
+        margin: 0;
+
+        font-size: clamp(20px, 6vw, 32px);
+        line-height: 1.05;
+    }
+
+    .project-role-company {
+        position: absolute;
+
+        top: 25%;
+        left: 11%;
+
+        width: 78%;
+        margin: 0;
+
+        font-size: clamp(11px, 2.8vw, 15px);
+        line-height: 1.25;
+    }
+
+    .disk-description-container {
+        position: absolute;
+
+        top: 37%;
+        left: 11%;
+
+        width: 78%;
+        height: auto;
+        max-height: 45%;
+
+        overflow: hidden;
+    }
+
+    .disk-description-container p {
+        margin: 0;
+
+        font-size: clamp(12px, 3.1vw, 16px);
+        line-height: 1.3;
+    }
+
+    .disk-skills-container {
+        position: absolute;
+
+        top: calc(100% + 18px);
+        left: 50%;
+
+        width: 94vw;
+        transform: translateX(-50%);
+
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+
+        gap: 8px;
+        margin: 0;
+        padding: 0 16px;
+    }
+
+    .project-skill-tag {
+        font-size: 11px;
+        padding: 6px 10px;
+    }
+
+    .disk-btn-container {
+        position: absolute;
+
+        top: calc(100% + 70px);
+        left: 50%;
+
+        width: 94vw;
+        height: auto;
+        transform: translateX(-50%);
+    }
+
+    .project-btn-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+
+        gap: 12px;
+        margin: 0;
+    }
+
+    .project-btn-row a {
+        font-size: 14px;
+        padding: 12px 18px;
+    }
+
+     .banner-arrow {
+        top: calc(var(--case-height) / 2);
+    }
+
+    .banner-arrow-left {
+        left: 6px;
+    }
+
+    .banner-arrow-right {
+        right: 6px;
     }
 }
 
-@media (max-width: 600px) {
-    .gallery-card {
-        flex: 0 1 100%;
-        max-width: 100%;
+@media (max-width: 420px) {
+    .navbar {
+        min-height: 52px;
+        padding: 5px 8px;
+    }
+
+    .icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .intro {
+        font-size: 10px;
+        max-width: 130px;
+    }
+
+    .header-btn {
+        min-height: 40px;
+        padding: 0 10px;
+        font-size: 13px;
+    }
+
+    .disk-title-container {
+        top: 11%;
+        left: 12%;
+        width: 76%;
+    }
+
+    .disk-title-container h2 {
+        font-size: clamp(22px, 7vw, 28px);
+        line-height: 1.05;
+    }
+
+    .project-role-company {
+        font-size: 11px;
+        line-height: 1.2;
+    }
+
+    .disk-description-container {
+        top: 40%;
+        left: 12%;
+        width: 76%;
+        max-height: 34%;
+    }
+
+    .disk-container {
+        --case-width: 96vw;
+        --case-height: calc(var(--case-width) * 0.78);
+        --disk-size: calc(var(--case-width) * 0.55);
+
+        height: calc(var(--case-height) + 220px);
+    }
+
+    .disk-position {
+        left: 78%;
+        top: 8%;
+        opacity: 0.3;
+    }
+
+    .disk-title-container {
+        top: 12%;
+        left: 12%;
+        width: 76%;
+    }
+
+    .disk-title-container h2 {
+        font-size: clamp(19px, 6.5vw, 27px);
+    }
+
+    .project-role-company {
+        top: 26%;
+        left: 12%;
+        width: 76%;
+
+        font-size: 11px;
+    }
+
+    .disk-description-container {
+        top: 39%;
+        left: 12%;
+        width: 76%;
+        max-height: 42%;
+    }
+
+    .disk-description-container p {
+        font-size: 12px;
+        line-height: 1.25;
+    }
+
+    .disk-skills-container {
+        top: calc(100% + 16px);
+    }
+
+    .disk-btn-container {
+        top: calc(100% + 82px);
+    }
+
+    .project-btn-row a {
+        font-size: 13px;
+        padding: 10px 14px;
     }
 }

@@ -12,6 +12,19 @@ const projects = [
     //         { text: "GitHub", link: "#" }
     //     ]        
     // },
+    // {
+    //     title: "Portfolio Website",
+    //     role: "Developer",
+    //     company: "Personal Project",
+    //     description: "Designed and programmed this portfolio website using JavaScript, HTML, and CSS. This website uses reusable project data objects and a shared project page template.",
+    //     skills: ["JavaScript", "HTML", "CSS", "Data-Driven UI"],
+    //     diskImage: "Assets/Projects/RealTime/Disk_RealTime.svg",
+    //     caseImage: "Assets/Projects/RealTime/DiskCase_RealTime.svg",
+    //     buttonImage: "Assets/MainPage/DiskCase_Gallery_New.svg",
+    //     buttons: [
+    //         { text: "Read More", link: "project.html?id=website" }
+    //     ]
+    // },
     {
         title: "Render Automation",
         role: "Junior Software Developer",
@@ -71,6 +84,12 @@ const projects = [
 ];
 
 const galleryItems = [
+    // {
+    //     image: "Assets/Projects/Card_Website.svg",
+    //     title: "Website Development",
+    //     description: "Developer | Personal Project",
+    //     link: "project.html?id=website"
+    // },
     {
         image: "Assets/Projects/RealTime/Card_RealTime.svg",
         title: "Research and Development",
