@@ -1,30 +1,20 @@
 // This page contains project data for the MAIN home page only
 
 const projects = [
-    // {
-    //     title: "Visual Novel Game Engine",
-    //     description: "A personal project of a game engine for 2D visual novel games. WIP",
-    //     diskImage: "Assets/disk.svg",
-    //     caseImage: "Assets/DiskCase_DialogueEditor.svg",
-    //     buttonImage: "Assets/DiskCase_Gallery_New.svg",
-    //     buttons: [
-    //         { text: "Read More", link: "#" },
-    //         { text: "GitHub", link: "#" }
-    //     ]        
-    // },
-    // {
-    //     title: "Portfolio Website",
-    //     role: "Developer",
-    //     company: "Personal Project",
-    //     description: "Designed and programmed this portfolio website using JavaScript, HTML, and CSS. This website uses reusable project data objects and a shared project page template.",
-    //     skills: ["JavaScript", "HTML", "CSS", "Data-Driven UI"],
-    //     diskImage: "Assets/Projects/RealTime/Disk_RealTime.svg",
-    //     caseImage: "Assets/Projects/RealTime/DiskCase_RealTime.svg",
-    //     buttonImage: "Assets/MainPage/DiskCase_Gallery_New.svg",
-    //     buttons: [
-    //         { text: "Read More", link: "project.html?id=website" }
-    //     ]
-    // },
+    {
+        title: "3D Level Editor",
+        role: "Developer",
+        company: "Personal Project (August 2026 - Present)",
+        description: "Creating a standalone 3D Level Editor in C++. The project is being built using CMake, SDL3, Dear  IMGUI, and Direct3D 11.",
+        skills: ["C++", "CMake", "HLSL"],
+        diskImage: "Assets/Projects/LevelEditor/Disk_LevelEditor.svg",
+        caseImage: "Assets/Projects/LevelEditor/Case_LevelEditor.svg",
+        buttonImage: "Assets/MainPage/DiskCase_Gallery_New.svg",
+        buttons: [
+            { text: "Read More", link: "https://app.notion.com/p/Standalone-3D-Level-Editor-3ba28928aefe8051a504e17b4457fd98?source=copy_link" },
+            { text: "GitHub", link: "https://github.com/KainzerKrista/LevelEditor" },
+        ]
+    },
     {
         title: "Render Automation",
         role: "Junior Software Developer",
@@ -84,36 +74,36 @@ const projects = [
 ];
 
 const galleryItems = [
-    // {
-    //     image: "Assets/Projects/Card_Website.svg",
-    //     title: "Website Development",
-    //     description: "Developer | Personal Project",
-    //     link: "project.html?id=website"
-    // },
+    {
+        image: "Assets/Projects/LevelEditor/Card_LevelEditor.svg",
+        title: "3D Level Editor",
+        description: "Personal Project",
+        link: "https://github.com/KainzerKrista/LevelEditor"
+    },
     {
         image: "Assets/Projects/RealTime/Card_RealTime.svg",
         title: "Research and Development",
         description: "Junior Software Developer | RealTime",
         link: "project.html?id=render-automation"
     },
-    {
-        image: "Assets/Projects/DialogueEditor/Card_DialogueEditor.svg",
-        title: "Dialogue Editor",
-        description: "University Research Project",
-        link: "project.html?id=dialogue-editor"
-    },
-    {
+        {
         image: "Assets/Projects/Fable/Card_Fable.svg",
         title: "Fable",
         description: "Associate Technical Designer | Playground Games",
         link: "project.html?id=fable"
     },
     {
-        image: "Assets/Projects/FromageFortress/Card_FromageFortress.svg",
-        title: "Fromage Fortress",
-        description: "UI Designer/Programmer | University Group Project",
-        link: "project.html?id=fromage-fortress"
+        image: "Assets/Projects/DialogueEditor/Card_DialogueEditor.svg",
+        title: "Dialogue Editor",
+        description: "University Research Project",
+        link: "project.html?id=dialogue-editor"
     }
+    // {
+    //     image: "Assets/Projects/FromageFortress/Card_FromageFortress.svg",
+    //     title: "Fromage Fortress",
+    //     description: "UI Designer/Programmer | University Group Project",
+    //     link: "project.html?id=fromage-fortress"
+    // }
 ]
 
 let currentProjectIndex = 0;
