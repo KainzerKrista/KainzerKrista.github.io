@@ -258,7 +258,7 @@ const projectPages = {
             {
                 title: "Gameplay Combat",
                 text: "",
-                technicalBreakdown: [{images: [{src: "Assets/Projects/Fable/FableFireBall.avif", alt: "Fireball Snippet"}]}]
+                technicalBreakdown: [{images: [{src: "Assets/Projects/Fable/FableFireBall.svg", alt: "Fireball Snippet"}]}]
             },
             {
                 title: "IMGUI Debug Menus",
@@ -271,120 +271,6 @@ const projectPages = {
             }
         ],
     }
-    // "3D Level Editor": {
-    //     title: "3D Level Editor",
-    //     company: "Personal Project",
-    //     role: "Developer",
-    //     skillsAndTools: ["C++", "IMGUI", "CMake", "HLSL", "UI"],
-    //     timeSpent: "~2 Months",
-
-    //     bannerImage: "Assets/Projects/",
-
-    //     topLinks: [
-    //         {
-    //             text: "Github",
-    //             href: "https://github.com/KainzerKrista/LevelEditor"
-    //         }
-    //     ],
-
-    //     summary: {
-    //         text: "A Work In Progress personal project of a Standalone 3D Level Editor. I always wanted to learn graphics programming while strengthening my exisiting technical design and programming skills.",
-    //         images: [
-    //             {
-    //                 src: "Assets/Projects/",
-    //                 alt: ""
-    //             },
-    //             {
-    //                 src: "Assets/Projects/",
-    //                 alt: ""
-    //             }
-    //         ]
-    //     },
-
-    //     keyFeatures: [
-    //         {
-    //             title: " ",
-    //             text: " ",
-    //             problem: " ",
-    //             technicalBreakdown: "",
-    //             images: [{src: "Assets/Projects/", alt: "Image"}]
-    //         },
-    //         {
-    //             title: " ",
-    //             text: " ",
-    //             problem: " ",
-    //             technicalBreakdown: "",
-    //             images: [{src: "Assets/Projects/", alt: "Image"}]
-    //         }
-    //     ],
-
-    //     result: {
-    //         text: "",
-    //         images: [
-    //             {
-    //                 src: "Assets/Projects/",
-    //                 alt: "image"
-    //             }
-    //         ]
-    //     }
-    // }
-    // "fromage-fortress": {
-    //     title: "Fromage Fortress",
-    //     company: "University Group Project",
-    //     role: "UI Designer and Programmer",
-    //     skillsAndTools: ["C#", "UI", "UX", "Unity"],
-    //     timeSpent: "~5 Months",
-
-    //     bannerImage: "Assets/Projects/",
-
-    //     topLinks: [
-    //         {
-    //             text: "Play Our Game",
-    //             href: "https://coldsoupstudios.itch.io/fromage-fortress-v4-2"
-    //         }
-    //     ],
-
-    //     summary: {
-    //         text: "",
-    //         images: [
-    //             {
-    //                 src: "Assets/Projects/",
-    //                 alt: ""
-    //             },
-    //             {
-    //                 src: "Assets/Projects/",
-    //                 alt: ""
-    //             }
-    //         ]
-    //     },
-
-    //     keyFeatures: [
-    //         {
-    //             title: " ",
-    //             text: " ",
-    //             problem: " ",
-    //             technicalBreakdown: "",
-    //             images: [{src: "Assets/Projects/", alt: "Image"}]
-    //         },
-    //         {
-    //             title: " ",
-    //             text: " ",
-    //             problem: " ",
-    //             technicalBreakdown: "",
-    //             images: [{src: "Assets/Projects/", alt: "Image"}]
-    //         }
-    //     ],
-
-    //     result: {
-    //         text: "",
-    //         images: [
-    //             {
-    //                 src: "Assets/Projects/",
-    //                 alt: "image"
-    //             }
-    //         ]
-    //     }
-    // }
 };
 
 
